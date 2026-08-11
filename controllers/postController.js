@@ -33,7 +33,7 @@ export const getPosts = async (req, res) => {
     const limit = Number(req.query.limit) || 10;
 
     const posts = await Post.find()
-      .populate("author", "name email")
+      .populate("author", "name email avatar")
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
       .limit(limit);

@@ -20,8 +20,12 @@ const userSchema = new Schema(
       required: [true, "Parol kiritilishi shart"],
       minlength: 6,
     },
+    avatar: {
+      type: String,
+      default: "",
+    },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 userSchema.pre("save", async function () {

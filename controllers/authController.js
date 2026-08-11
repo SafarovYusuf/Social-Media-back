@@ -6,35 +6,31 @@ const generateToken = (id) => {
 };
 
 export const registerUser = async (req, res) => {
-  
-   try {
-     const { name, email, password } = req.body;
+  try {
+    const { name, email, password } = req.body;
 
-     if (!name || !email || !password) {
-       return res
-         .status(400)
-         .json({ message: "Barcha maydonlarni to'ldiring" });
-     }
+    if (!name || !email || !password) {
+      return res.status(400).json({ message: "Barcha maydonlarni to'ldiring" });
+    }
 
-     const userExist = await User.findOne({ email });
-     if (userExist) {
-       return res
-         .status(400)
-         .json({ message: "Bu email allaqachon ro'yxatdan o'tgan" });
-     }
+    const userExist = await User.findOne({ email });
+    if (userExist) {
+      return res
+        .status(400)
+        .json({ message: "Bu email allaqachon ro'yxatdan o'tgan" });
+    }
 
-     const user = await User.create({ name, email, password });
+    const user = await User.create({ name, email, password });
 
-     res.status(201).json({
-       _id: user._id,
-       name: user.name,
-       email: user.email,
-       token: generateToken(user._id),
-     });
-   } catch (error) {
-     res.status(500).json({ message: error.message });
-   }
- 
+    res.status(201).json({
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      token: generateToken(user._id),
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };
 
 export const loginUser = async (req, res) => {
@@ -64,4 +60,35 @@ export const loginUser = async (req, res) => {
 
 export const getMe = async (req, res) => {
   res.json(req.user);
+};
+
+export const updateProfile = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+
+    if (!user) {
+      return res.status(404).json({ message: "Foydalanuvchi topilmadi" });
+    }
+
+    const { name, email, password } = req.body;
+
+    if (name) user.name = name;
+    if (email) user.email = email;
+    if (password) user.password = password;
+
+    if (req.file) {
+      user.avatar = `/uploads/avatars/${req.file.filename}`;
+    }
+
+    await user.save();
+
+    res.status(200).json({
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      avatar: user.avatar,
+    });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };

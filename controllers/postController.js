@@ -72,7 +72,7 @@ export const updatePost = async (req, res) => {
     if (post.author.toString() !== req.user._id.toString()) {
       return res
         .status(403)
-        .json({ message: " Bu postni tahrirlashga ruxsatiz yo'q" });
+        .json({ message: "Bu postni tahrirlashga ruxsatingiz yo'q" });
     }
 
     const { title, content, coverImage, tags } = req.body;
@@ -108,7 +108,7 @@ export const deletePost = async (req, res) => {
     }
 
     if (post.author.toString() !== req.user._id.toString()) {
-      return res.status(403).json({ message: "Bu postni tahrirlashga ruxsatiz yo'q" });
+      return res.status(403).json({ message: "Bu postni o'chirishga ruxsatingiz yo'q" });
     }
 
     // postni bazadan butunlay o'chirish uchun qaysi metod ishlatiladi?
